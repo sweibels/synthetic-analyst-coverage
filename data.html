@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data &middot; Synthetic Analyst Coverage</title>
+<meta name="description" content="Download synthetic analyst consensus and dispersion for 35 markets, 1995 to 2024: one file per market and one with every market.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="wordmark" href="index.html">Synthetic Analyst <span>Coverage</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="data.html" aria-current="page">Data</a>
+      <a href="documentation.html">Documentation</a>
+      <a href="code.html">Code</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Data</h1>
+  <div class="prose">
+    <h2 style="border-top:0;margin-top:0;padding-top:0">Version 1.0</h2>
+    <dl class="meta">
+      <dt>Sample</dt><dd>January 1995 to December 2024, monthly</dd>
+      <dt>Markets</dt><dd>United States and 34 other markets, 17 developed and 17 emerging</dd>
+      <dt>Securities</dt><dd>18,760 in the United States, 65,871 in the other markets</dd>
+      <dt>Security-months</dt><dd>1,910,632 in the United States, 9,325,501 in the other markets</dd>
+      <dt>Forecast periods</dt><dd>FY1 to FY4 and Q1 to Q4, one row each</dd>
+      <dt>Format</dt><dd>gzip-compressed CSV, comma-separated, UTF-8, with a header row</dd>
+      <dt>DOI</dt><dd><a href="https://doi.org/10.57967/hf/12327">10.57967/hf/12327</a></dd>
+      <dt>Released</dt><dd>2026-12-09</dd>
+    </dl>
+    <p>The files are hosted on <a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage">Hugging Face</a>, where every version is a tagged revision and no account is needed to download. The links below point to version 1.0. Every file has the same columns, described in the <a href="documentation.html#variables">documentation</a>.</p>
+
+    <h3>All markets</h3>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>File</th><th>Content</th><th class="num">Size</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/synthetic_coverage_all.csv.gz?download=true">synthetic_coverage_all.csv.gz</a></td><td>Every market in one file</td><td class="num">1.41 GB</td></tr>
+        <tr><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/tree/v1.0/code">code/</a></td><td>The complete code that produces the files from the WRDS download, five R scripts (see <a href="code.html">Code</a>)</td><td class="num">71 kB</td></tr>
+        <tr><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/blob/v1.0/README.md">README.md</a></td><td>The documentation of this page as a text file</td><td class="num">18 kB</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h3>One file per market</h3>
+    <p class="small muted">From is the first month with synthetic values, the later of January 1995 and the start of the market in the I/B/E/S and JKP data. FY1 coverage is the share of firm-months with an I/B/E/S consensus in the paper's sample (1985&ndash;2024 in the United States, 1987&ndash;2024 elsewhere; Table 1 of the paper).</p>
+    <label for="market-filter" class="small muted">Filter</label>
+    <input id="market-filter" class="filter" type="search" placeholder="Type a market or region" hidden>
+  </div>
+  <div class="table-wrap">
+    <table id="markets">
+      <thead><tr><th>Market</th><th>ISO</th><th>Region</th><th class="num">From</th><th class="num">FY1 coverage (%)</th><th>File</th><th class="num">Size</th></tr></thead>
+      <tbody>
+          <tr><td>United States</td><td><code>USA</code></td><td>Developed</td><td class="num">1995</td><td class="num">66.0</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_USA.csv.gz?download=true">synthetic_coverage_USA.csv.gz</a></td><td class="num">260.7 MB</td></tr>
+          <tr><td>Australia</td><td><code>AUS</code></td><td>Developed</td><td class="num">1995</td><td class="num">31.4</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_AUS.csv.gz?download=true">synthetic_coverage_AUS.csv.gz</a></td><td class="num">57.9 MB</td></tr>
+          <tr><td>Bangladesh</td><td><code>BGD</code></td><td>Emerging</td><td class="num">2012</td><td class="num">4.1</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_BGD.csv.gz?download=true">synthetic_coverage_BGD.csv.gz</a></td><td class="num">4.1 MB</td></tr>
+          <tr><td>Belgium</td><td><code>BEL</code></td><td>Developed</td><td class="num">1995</td><td class="num">56.5</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_BEL.csv.gz?download=true">synthetic_coverage_BEL.csv.gz</a></td><td class="num">5.9 MB</td></tr>
+          <tr><td>Canada</td><td><code>CAN</code></td><td>Developed</td><td class="num">1995</td><td class="num">25.8</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_CAN.csv.gz?download=true">synthetic_coverage_CAN.csv.gz</a></td><td class="num">109.6 MB</td></tr>
+          <tr><td>Chile</td><td><code>CHL</code></td><td>Emerging</td><td class="num">1995</td><td class="num">27.9</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_CHL.csv.gz?download=true">synthetic_coverage_CHL.csv.gz</a></td><td class="num">6.6 MB</td></tr>
+          <tr><td>China</td><td><code>CHN</code></td><td>Emerging</td><td class="num">1995</td><td class="num">36.9</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_CHN.csv.gz?download=true">synthetic_coverage_CHN.csv.gz</a></td><td class="num">96.9 MB</td></tr>
+          <tr><td>Denmark</td><td><code>DNK</code></td><td>Developed</td><td class="num">1995</td><td class="num">45.3</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_DNK.csv.gz?download=true">synthetic_coverage_DNK.csv.gz</a></td><td class="num">6.9 MB</td></tr>
+          <tr><td>France</td><td><code>FRA</code></td><td>Developed</td><td class="num">1995</td><td class="num">52.5</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_FRA.csv.gz?download=true">synthetic_coverage_FRA.csv.gz</a></td><td class="num">33.3 MB</td></tr>
+          <tr><td>Germany</td><td><code>DEU</code></td><td>Developed</td><td class="num">1995</td><td class="num">48.2</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_DEU.csv.gz?download=true">synthetic_coverage_DEU.csv.gz</a></td><td class="num">33.2 MB</td></tr>
+          <tr><td>Greece</td><td><code>GRC</code></td><td>Emerging</td><td class="num">1995</td><td class="num">31.6</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_GRC.csv.gz?download=true">synthetic_coverage_GRC.csv.gz</a></td><td class="num">8.2 MB</td></tr>
+          <tr><td>Hong Kong</td><td><code>HKG</code></td><td>Developed</td><td class="num">1995</td><td class="num">30.0</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_HKG.csv.gz?download=true">synthetic_coverage_HKG.csv.gz</a></td><td class="num">62.8 MB</td></tr>
+          <tr><td>India</td><td><code>IND</code></td><td>Emerging</td><td class="num">1995</td><td class="num">18.4</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_IND.csv.gz?download=true">synthetic_coverage_IND.csv.gz</a></td><td class="num">102.6 MB</td></tr>
+          <tr><td>Indonesia</td><td><code>IDN</code></td><td>Emerging</td><td class="num">1995</td><td class="num">25.8</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_IDN.csv.gz?download=true">synthetic_coverage_IDN.csv.gz</a></td><td class="num">18.0 MB</td></tr>
+          <tr><td>Israel</td><td><code>ISR</code></td><td>Developed</td><td class="num">1995</td><td class="num">8.9</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_ISR.csv.gz?download=true">synthetic_coverage_ISR.csv.gz</a></td><td class="num">14.4 MB</td></tr>
+          <tr><td>Italy</td><td><code>ITA</code></td><td>Developed</td><td class="num">1995</td><td class="num">57.5</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_ITA.csv.gz?download=true">synthetic_coverage_ITA.csv.gz</a></td><td class="num">12.3 MB</td></tr>
+          <tr><td>Japan</td><td><code>JPN</code></td><td>Developed</td><td class="num">1995</td><td class="num">34.9</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_JPN.csv.gz?download=true">synthetic_coverage_JPN.csv.gz</a></td><td class="num">152.0 MB</td></tr>
+          <tr><td>Korea</td><td><code>KOR</code></td><td>Emerging</td><td class="num">1995</td><td class="num">24.9</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_KOR.csv.gz?download=true">synthetic_coverage_KOR.csv.gz</a></td><td class="num">70.5 MB</td></tr>
+          <tr><td>Malaysia</td><td><code>MYS</code></td><td>Emerging</td><td class="num">1995</td><td class="num">31.9</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_MYS.csv.gz?download=true">synthetic_coverage_MYS.csv.gz</a></td><td class="num">37.5 MB</td></tr>
+          <tr><td>Netherlands</td><td><code>NLD</code></td><td>Developed</td><td class="num">1995</td><td class="num">72.5</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_NLD.csv.gz?download=true">synthetic_coverage_NLD.csv.gz</a></td><td class="num">5.7 MB</td></tr>
+          <tr><td>Norway</td><td><code>NOR</code></td><td>Developed</td><td class="num">1995</td><td class="num">61.1</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_NOR.csv.gz?download=true">synthetic_coverage_NOR.csv.gz</a></td><td class="num">9.2 MB</td></tr>
+          <tr><td>Pakistan</td><td><code>PAK</code></td><td>Emerging</td><td class="num">1995</td><td class="num">13.3</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_PAK.csv.gz?download=true">synthetic_coverage_PAK.csv.gz</a></td><td class="num">10.7 MB</td></tr>
+          <tr><td>Philippines</td><td><code>PHL</code></td><td>Emerging</td><td class="num">1995</td><td class="num">29.5</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_PHL.csv.gz?download=true">synthetic_coverage_PHL.csv.gz</a></td><td class="num">8.7 MB</td></tr>
+          <tr><td>Poland</td><td><code>POL</code></td><td>Emerging</td><td class="num">1995</td><td class="num">19.6</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_POL.csv.gz?download=true">synthetic_coverage_POL.csv.gz</a></td><td class="num">20.5 MB</td></tr>
+          <tr><td>Singapore</td><td><code>SGP</code></td><td>Developed</td><td class="num">1995</td><td class="num">33.5</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_SGP.csv.gz?download=true">synthetic_coverage_SGP.csv.gz</a></td><td class="num">25.0 MB</td></tr>
+          <tr><td>South Africa</td><td><code>ZAF</code></td><td>Emerging</td><td class="num">1995</td><td class="num">44.5</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_ZAF.csv.gz?download=true">synthetic_coverage_ZAF.csv.gz</a></td><td class="num">12.9 MB</td></tr>
+          <tr><td>Spain</td><td><code>ESP</code></td><td>Developed</td><td class="num">1995</td><td class="num">63.4</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_ESP.csv.gz?download=true">synthetic_coverage_ESP.csv.gz</a></td><td class="num">6.9 MB</td></tr>
+          <tr><td>Sri Lanka</td><td><code>LKA</code></td><td>Emerging</td><td class="num">1995</td><td class="num">16.1</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_LKA.csv.gz?download=true">synthetic_coverage_LKA.csv.gz</a></td><td class="num">5.3 MB</td></tr>
+          <tr><td>Sweden</td><td><code>SWE</code></td><td>Developed</td><td class="num">1995</td><td class="num">45.2</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_SWE.csv.gz?download=true">synthetic_coverage_SWE.csv.gz</a></td><td class="num">20.7 MB</td></tr>
+          <tr><td>Switzerland</td><td><code>CHE</code></td><td>Developed</td><td class="num">1995</td><td class="num">65.0</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_CHE.csv.gz?download=true">synthetic_coverage_CHE.csv.gz</a></td><td class="num">9.8 MB</td></tr>
+          <tr><td>Taiwan</td><td><code>TWN</code></td><td>Emerging</td><td class="num">1995</td><td class="num">27.4</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_TWN.csv.gz?download=true">synthetic_coverage_TWN.csv.gz</a></td><td class="num">62.2 MB</td></tr>
+          <tr><td>Thailand</td><td><code>THA</code></td><td>Emerging</td><td class="num">1995</td><td class="num">31.9</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_THA.csv.gz?download=true">synthetic_coverage_THA.csv.gz</a></td><td class="num">24.0 MB</td></tr>
+          <tr><td>Turkey</td><td><code>TUR</code></td><td>Emerging</td><td class="num">1995</td><td class="num">33.9</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_TUR.csv.gz?download=true">synthetic_coverage_TUR.csv.gz</a></td><td class="num">13.9 MB</td></tr>
+          <tr><td>United Kingdom</td><td><code>GBR</code></td><td>Developed</td><td class="num">1995</td><td class="num">55.4</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_GBR.csv.gz?download=true">synthetic_coverage_GBR.csv.gz</a></td><td class="num">72.0 MB</td></tr>
+          <tr><td>Vietnam</td><td><code>VNM</code></td><td>Emerging</td><td class="num">2008</td><td class="num">11.2</td><td><a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_VNM.csv.gz?download=true">synthetic_coverage_VNM.csv.gz</a></td><td class="num">12.2 MB</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <details>
+      <summary>SHA-256 checksums</summary>
+<pre><code>d3a3d5c55af9178b70935fa17112ab93c3a408ac4ae88a34cab7bfd279632823  synthetic_coverage_all.csv.gz
+8150c10f6b5dbda256b8afca1c20274de024109713e751f19167ad95791e4029  synthetic_coverage_AUS.csv.gz
+cf2c4b522b35866fcd0779fe63d89bd89e161069533200e75ddbc058247b4aef  synthetic_coverage_BEL.csv.gz
+6667a096f637f3332aa42c3fa3178857380b6be43ee0b8ba03b652d93c3621a0  synthetic_coverage_BGD.csv.gz
+b5e64b87f135aff9011b5bc59a8e80f5d4ca5660870c629e5dc3360ed554a874  synthetic_coverage_CAN.csv.gz
+71043f744ee64679de3e54fab2bff003e40ddfa8dc358e9d4862e62ab0840de0  synthetic_coverage_CHE.csv.gz
+bec6561b160257c8220536e4a58add731f30af4985db3cc5e020c9b5f6ec8e3c  synthetic_coverage_CHL.csv.gz
+82a181674f50b72d4489befc91e85a22f7e21206d9409cce03f9885cf115d9ea  synthetic_coverage_CHN.csv.gz
+da878d5c682d138cb56685b817673287a575b7f7d6ba0d6929e3e64859bba0d2  synthetic_coverage_DEU.csv.gz
+4927bfbeb2c256f090aa77ad440253205478ce93c4266369e436daca44e990bc  synthetic_coverage_DNK.csv.gz
+50206f5df90c82cec440e7c17722d5cf08d74821ad884c03bc0530b4f3b1569a  synthetic_coverage_ESP.csv.gz
+e67c2a33e2ada5fd54a1d1ce26888236bea23d8e0bc093d8094d28cf5a14bf73  synthetic_coverage_FRA.csv.gz
+c6b194b2912d09caf76f7d30d6c995793538f7495d7ad78cecd4a8b686bf1942  synthetic_coverage_GBR.csv.gz
+e328cc20635f4f409e6c6ca34a0f02b016e749118b6bf3a03529a759fe1985e6  synthetic_coverage_GRC.csv.gz
+3348346845b53f4aa29d509c70b79e201366c46b4db2c724e78dea39315f7495  synthetic_coverage_HKG.csv.gz
+5ab8a5b418b909d225ea9e42f12fd07202775ce4f68b8a0e06dbf2da57930dea  synthetic_coverage_IDN.csv.gz
+0677f6bef506108dc114b454c164e4c17f74f495c5b16e5ea9538cc850db3836  synthetic_coverage_IND.csv.gz
+0d9e607a7fa4cb52620870d8fffba9efdcfac188793969791fb777a5ee860d8a  synthetic_coverage_ISR.csv.gz
+632b97adafd5277c97b29d7846949073d0f63a6a65b5e288e0433f25a1cddc9a  synthetic_coverage_ITA.csv.gz
+ef56c7405563f3c3247dfeb9b067f294974fa52afcb5bd76ac4da597e0980e91  synthetic_coverage_JPN.csv.gz
+ea03b2f34222687262db33fbb32fabaf635aa43d90e67111aea2a61edda28ea5  synthetic_coverage_KOR.csv.gz
+8b6c1dcfe1a1e4face228c16e533067046aa8f096076fac7135ee47215ade60a  synthetic_coverage_LKA.csv.gz
+1dead2076d732ba52086ebf87f1ea2d4e40001c957446ed00d47ac07492bf783  synthetic_coverage_MYS.csv.gz
+42b5f2318e84663cf7c0d2691be5ed0f8ce80ab7dd3516d9bf8eadaad2246a72  synthetic_coverage_NLD.csv.gz
+44bdccee687f1a481ed38a8a91cfc3ac71085317002a6d2db4b7f8d6c96f6ba9  synthetic_coverage_NOR.csv.gz
+56c3fdab2cba390a76b9b98581a9bfc6b0941eec294bd8f2a77a568271782ac4  synthetic_coverage_PAK.csv.gz
+ac040e2b776a353825f60f201a131c69f834c17c28c6eaa623adcd6bfb41b803  synthetic_coverage_PHL.csv.gz
+b4bfa2ae46529bf51bc906a3e8e73d67576e77c23dc9078f6ebb5d1c50c9d8c1  synthetic_coverage_POL.csv.gz
+50fd939419bd4d1ad5da557615a9aa93b5dfee1fd2bc4fd28dc3dca7d9396ea3  synthetic_coverage_SGP.csv.gz
+55ed2cad995007b3dd595faea1239041cb0be94352b29a79fa1f6181b653ea52  synthetic_coverage_SWE.csv.gz
+7c4724ca351077499b562779bd7207c607a0f0651afca0b42903886ecd8d5ad9  synthetic_coverage_THA.csv.gz
+df41247f4411aa1d99d7c1e4273cad56c2d23f74fe4643e5d2e96e24373e66bc  synthetic_coverage_TUR.csv.gz
+ceb8a6b129c79b3273ed9e056ae71cf97da9b60d00e90cff0dd62e4ccc324bd1  synthetic_coverage_TWN.csv.gz
+84d7e504e90186c3895f5e719bd9d8019abab3b21f1826fe59a93fda9e61cf2a  synthetic_coverage_USA.csv.gz
+568ce772473cfdefec54162a58145ef5fb4c6c7c45d5b22aea886809c13992d5  synthetic_coverage_VNM.csv.gz
+79128ab1bd081933c74e7e4465021fd8155e2bff053dded186a762c79b0eca64  synthetic_coverage_ZAF.csv.gz</code></pre>
+      <p class="small muted">Check a download with <code>sha256sum synthetic_coverage_USA.csv.gz</code> (Linux, macOS) or <code>certutil -hashfile synthetic_coverage_USA.csv.gz SHA256</code> (Windows).</p>
+    </details>
+
+    <h2 id="reading">Reading the data</h2>
+    <p>Each row is one security, month and forecast period. Most applications start from one forecast period, for example FY1 (<code>fpi == 1</code>), and merge on the JKP identifier and the previous month end.</p>
+    <h3>R</h3>
+<pre><code>library(tidyverse)
+library(lubridate)
+
+url &lt;- "https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_USA.csv.gz"
+syn &lt;- read_csv(url) %&gt;%                     # or the path of a downloaded file
+  filter(fpi == 1) %&gt;%                       # FY1
+  mutate(eom_jkp = rollback(eom))             # end of the previous month
+
+# jkp: JKP global factor data with id, eom and prc
+syn &lt;- syn %&gt;%
+  left_join(jkp %&gt;% select(id, eom_jkp = eom, prc), by = c("id", "eom_jkp")) %&gt;%
+  mutate(consensus_price  = consensus / prc,   # synthetic EPS over the price
+         dispersion_price = dispersion / prc)  # synthetic dispersion over the price</code></pre>
+    <h3>Python</h3>
+<pre><code>import pandas as pd
+
+url = "https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/resolve/v1.0/countries/synthetic_coverage_USA.csv.gz"
+syn = pd.read_csv(url, compression="gzip", parse_dates=["eom", "fpedats"])   # or a downloaded file
+syn = syn[syn["fpi"] == 1]                                   # FY1
+syn["eom_jkp"] = syn["eom"] - pd.offsets.MonthEnd(1)         # end of the previous month
+
+# jkp: JKP global factor data with id, eom and prc
+syn = syn.merge(jkp[["id", "eom", "prc"]].rename(columns={"eom": "eom_jkp"}),
+                on=["id", "eom_jkp"], how="left")
+syn["consensus_price"] = syn["consensus"] / syn["prc"]      # synthetic EPS over the price
+syn["dispersion_price"] = syn["dispersion"] / syn["prc"]    # synthetic dispersion over the price</code></pre>
+    <p class="small muted">Over the price, the ratios hold exactly where the share basis did not change within the month. The <a href="documentation.html#units">units</a> section gives the restatement by the JKP adjustment factor.</p>
+
+    <h2 id="provenance">Data provenance and use</h2>
+    <p>The files contain only values generated by our models and the identifiers needed to link them: the JKP security identifier, the month, the country of the exchange, the forecast period and its end date, the synthetic consensus, the synthetic dispersion, the probability of coverage and the out-of-sample flag. The models are trained on the I/B/E/S consensus, but the files do not redistribute I/B/E/S consensus values, analyst forecasts, actual earnings or any other I/B/E/S, CRSP, Compustat or WRDS data. The identifiers are included only so that users with their own access can link the synthetic values to licensed data, which remain subject to the license terms of WRDS and the data vendors.</p>
+
+    <h2 id="versions">Versions</h2>
+    <p>Version 1.0 is the first release. Every later version will be listed here with its changes, and every version stays available as a tagged revision of the Hugging Face repository.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    Data and documentation for <i>Missing Analyst Coverage</i> by Sebastian Weibels. The files contain only values generated by our models and the identifiers needed to link them, no I/B/E/S, CRSP, Compustat or WRDS data. Contact: <a href="mailto:sebastian.weibels@llui.org">sebastian.weibels@llui.org</a>.
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

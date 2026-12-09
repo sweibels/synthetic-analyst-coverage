@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation &middot; Synthetic Analyst Coverage</title>
+<meta name="description" content="Variables, timing, units, out-of-sample values, the probability of coverage and how to use synthetic values in regressions.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="wordmark" href="index.html">Synthetic Analyst <span>Coverage</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="data.html">Data</a>
+      <a href="documentation.html" aria-current="page">Documentation</a>
+      <a href="code.html">Code</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="prose">
+    <h1>Documentation</h1>
+    <ol class="toc">
+      <li><a href="#variables">Variables</a></li>
+      <li><a href="#timing">Timing</a></li>
+      <li><a href="#periods">Forecast periods</a></li>
+      <li><a href="#units">Units</a></li>
+      <li><a href="#missing">Missing values</a></li>
+      <li><a href="#oos">Out-of-sample values</a></li>
+      <li><a href="#coverage">Probability of coverage</a></li>
+      <li><a href="#inference">Synthetic values in regressions</a></li>
+      <li><a href="#merging">Merging</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#universe">Universe</a></li>
+    </ol>
+
+    <h2 id="variables">Variables</h2>
+    <p>Every file has the same nine columns and one row per security, month and forecast period. A security-month has up to eight rows.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>id</code></td><td>Security identifier of the JKP data. U.S. securities: the CRSP permno. Other markets: a nine-digit number made of the Compustat source (2 for Compustat North America, which covers Canada, 3 for Compustat Global), the six-digit gvkey and the two digits of the issue id. <code>332512401</code> is gvkey 325124, iid 01W.</td></tr>
+        <tr><td><code>eom</code></td><td>Month end of the month the values stand for, the month of the I/B/E/S statistical period that they correspond to (see <a href="#timing">Timing</a>).</td></tr>
+        <tr><td><code>excntry</code></td><td>Country of the exchange, ISO 3166 alpha-3.</td></tr>
+        <tr><td><code>fpi</code></td><td>Forecast period, coded as in I/B/E/S. 1 to 4 are the first to fourth fiscal year (FY1 to FY4), 6 to 9 the first to fourth fiscal quarter (Q1 to Q4).</td></tr>
+        <tr><td><code>fpedats</code></td><td>End of the forecast period.</td></tr>
+        <tr><td><code>consensus</code></td><td>Synthetic mean consensus EPS, in U.S. dollars per share.</td></tr>
+        <tr><td><code>dispersion</code></td><td>Synthetic dispersion of analyst forecasts, the standard deviation of the analysts' EPS forecasts, in U.S. dollars per share.</td></tr>
+        <tr><td><code>p_coverage</code></td><td>Probability that I/B/E/S has a consensus for the security, month and forecast period, given its characteristics (see <a href="#coverage">Probability of coverage</a>).</td></tr>
+        <tr><td><code>oos</code></td><td><code>TRUE</code> where the values are out of sample, the security being a test firm held out of the training of the model of that month and forecast period (see <a href="#oos">Out-of-sample values</a>), <code>FALSE</code> otherwise.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h2 id="timing">Timing</h2>
+    <p>The values of month <code>eom</code> are real time. They use only information that is public at the end of month <code>eom</code>.</p>
+    <ul>
+      <li>The inputs are the JKP characteristics, market conditions and reported earnings at the end of the previous month.</li>
+      <li>The model that produces them is trained on the I/B/E/S consensus of U.S. firms up to and including month <code>eom</code>, over the past ten years, and re-estimated every month.</li>
+      <li>Outside the United States, the U.S. model of the month is fine-tuned on the covered firm-months of the other markets of the past ten years whose consensus is public by the end of month <code>eom</code>.</li>
+    </ul>
+    <p>The values of month <code>eom</code> thus correspond to the I/B/E/S consensus of month <code>eom</code> and can be used at the end of that month, for example to form a portfolio that earns the return of the following month.</p>
+
+    <h2 id="periods">Forecast periods</h2>
+    <p>FY1 follows I/B/E/S. It is the earliest fiscal year whose earnings are not yet reported, so after a fiscal year ends, it stays FY1 until the firm reports its fourth quarter, and <code>fpedats</code> of FY1 can lie before <code>eom</code>. FY2 to FY4 are the following fiscal years. Q1 is the first fiscal quarter not yet reported, Q2 to Q4 the following quarters. <code>fpedats</code> is dated from the firm's latest report in Compustat by the end of the previous month, quarterly where the firm reports quarterly and annual otherwise. It is empty when the firm has no report from the past year (2% of U.S. and 14% of other security-months), and the forecasts are still given.</p>
+
+    <h2 id="units">Units</h2>
+    <p><code>consensus</code> and <code>dispersion</code> are in U.S. dollars per share, on the share basis of the end of month <code>eom</code>. The models predict the consensus and the dispersion over the share price at the end of the previous month. The released values are these ratios times the JKP U.S. dollar price at the end of the previous month, restated to the share basis of the end of <code>eom</code> by the JKP adjustment factor <code>adjfct</code>.</p>
+    <ul>
+      <li>To obtain the consensus or the dispersion over the price, divide by the JKP price <code>prc</code> at the end of the previous month and multiply by its <code>adjfct</code> over the <code>adjfct</code> of the end of <code>eom</code>.</li>
+      <li>To obtain EPS or dispersion in local currency, multiply that ratio by the local price <code>prc_local</code>.</li>
+      <li>To compare with another month on another share basis, restate by the JKP adjustment factor <code>adjfct</code>.</li>
+    </ul>
+    <p>The consensus is negative where it forecasts a loss (26% of U.S. FY1 values). Dispersion is never negative.</p>
+
+    <h2 id="missing">Missing values</h2>
+    <p>A forecast period has values in a market and month only if I/B/E/S has a consensus of that period for at least one security of the market in that month. There, every security-month has a consensus and a dispersion, except where its I/B/E/S consensus cannot be set against the share price. The unadjusted I/B/E/S consensus is restated to the share basis of the end of the previous month and converted into the currency of the price at the exchange rates of the end of the previous month. An observation, a security-month and forecast period, is dropped for the first reason that applies.</p>
+    <ul>
+      <li>The price is missing or not positive.</li>
+      <li>The shares split within the month and the daily adjustment factors cannot date the split.</li>
+      <li>No exchange rate converts the currency of the forecast.</li>
+      <li>The consensus is larger than the price in absolute value (DellaVigna and Pollet 2009).</li>
+    </ul>
+    <p>The models are not trained on a dropped observation, and it has no row in the files. The other forecast periods of the security-month are unaffected. Dispersion is learned from firm-months with three analysts or more.</p>
+
+    <h2 id="oos">Out-of-sample values</h2>
+    <p>In every month, forecast period and market, a random tenth of the firms with an I/B/E/S consensus in that month are test firms. The model of the month, and abroad its fine-tuning, is trained without any of their firm-months of the past ten years, so their values of the month are out of sample, and <code>oos</code> is <code>TRUE</code> on their rows. A random tenth of the other firms of the ten-year window are validation firms, on which the number of trees is chosen. The firms are drawn afresh every month, and the consensus and the dispersion of a forecast period share the draw.</p>
+    <p>On the <code>oos</code> rows, the reported I/B/E/S consensus less the synthetic value is the error of a synthetic value that has not seen the firm's consensus. The values of the other covered security-months are in sample, because the model was trained, or early-stopped, on the firm's consensus.</p>
+  </div>
+  <figure class="figure prose">
+    <img src="assets/fig_calibration.png" alt="Two scatter plots of binned means. The mean reported consensus EPS/price and the mean reported dispersion over the price lie on the 45-degree line against the mean synthetic value in every bin." width="1040" height="528">
+    <figcaption>Reported against synthetic values within 50 bins of the synthetic value, U.S. covered firms held out in proportion to their probability of being uncovered, 1995&ndash;2024. Panel A: consensus EPS/price. Panel B: dispersion over the price, firm-months with three analysts or more. Figure IA.4 of the paper.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2 id="coverage">Probability of coverage</h2>
+    <p><code>p_coverage</code> is the probability of a consensus of the forecast period in the month, from a LightGBM classifier with its default parameters, one per forecast period. Its inputs are fourteen JKP characteristics ranked within the month (within the country and month outside the United States), the share of characteristics missing and, in the other markets, the market. In the United States it is fitted on the firm-months of 1985 to 2004, in the other markets on the security-months of 1987 to 2004, pooled over the markets, with early stopping after 20 rounds on a random tenth of the firms. After the estimation period the values are out of sample.</p>
+
+    <h2 id="inference">Synthetic values in regressions</h2>
+    <p>How to treat synthetic values depends on how a test uses them.</p>
+    <ul>
+      <li><b>As a variable of its own.</b> A synthetic value is a function of public information like any other characteristic. A regression on it, among covered or uncovered firms, needs no correction.</li>
+      <li><b>In place of a missing consensus.</b> A test over all firms that enters covered firms with their reported consensus and uncovered firms with their synthetic consensus treats an estimate as data. Its slope is in general biased, because a synthetic value does not have the variance of a reported value or its covariance with the dependent variable.</li>
+    </ul>
+    <p>The correction of Duan and Pelger (2025) uses the <code>oos</code> rows, on which both values exist. On these rows, compute each sample average that the slope depends on, those of the regressor, its square and its product with the dependent variable, once with the reported and once with the synthetic values. Add the difference to the corresponding average over all firms, in proportion to the share of firms without a reported value, and compute the slope from the corrected averages. Repeated in every cross-section, the Newey-West standard errors of the averaged slopes include the sampling error of the correction.</p>
+    <p>A weighted version weights the <code>oos</code> rows by the odds of not being covered, <code>(1 - p_coverage) / p_coverage</code>, so that the covered firms that resemble uncovered firms count most. Section 5.5 and Internet Appendix B.6 of the paper set out the estimator.</p>
+
+    <h2 id="merging">Merging</h2>
+    <ul>
+      <li><b>JKP global factor data.</b> On <code>id</code> and the previous month end (JKP <code>eom</code> is the end of the month before <code>eom</code> here).</li>
+      <li><b>CRSP</b> (U.S. rows). <code>id</code> is the permno.</li>
+      <li><b>Compustat</b> (other markets). The gvkey and iid follow from <code>id</code> as described under <a href="#variables">Variables</a>.</li>
+      <li><b>I/B/E/S</b> (covered firms). The statistical period of month <code>eom</code>, through any I/B/E/S-CRSP or I/B/E/S-Compustat link.</li>
+    </ul>
+
+    <h2 id="method">Method</h2>
+    <p>Two gradient-boosted models (LightGBM) are trained at every horizon, one for the consensus over the price and one for the dispersion over the price. Their inputs are the 153 JKP characteristics ranked within the month, the share count, the Fama-French industry, the share of characteristics missing, ten market state variables and the fiscal-year information: the months to the end of the fiscal year, the quarters already public and the year-to-date, latest-quarter and trailing four-quarter income over market equity. Every model has the same hyperparameters (learning rate 0.1, 63 leaves, at least 200 observations per leaf, 70% of inputs and observations per tree). The number of trees, at most 1,500, is chosen by early stopping on the validation firms.</p>
+    <p>The model of a month is trained on the covered U.S. firm-months of the past ten years and applied to every U.S. firm, covered or not. Abroad, boosting continues from the U.S. model of the month on the covered firm-months of all other markets of the same ten years, with the market as an input, and the number of added trees is chosen by early stopping on the foreign validation firms. Section 4 of the paper sets out the method, and the <a href="code.html">code</a> reproduces every step.</p>
+
+    <h2 id="universe">Universe</h2>
+    <p>The universe is the JKP global factor data with its standard screens (common shares, primary listing on a main exchange, one primary security per company) and a JKP size group. In the United States every security has a CRSP permno. The other markets are the 34 countries with at least 50,000 security-months in the JKP data from 1987 to 2024: Australia, Bangladesh, Belgium, Canada, Chile, China, Denmark, France, Germany, Greece, Hong Kong, India, Indonesia, Israel, Italy, Japan, Korea, Malaysia, the Netherlands, Norway, Pakistan, the Philippines, Poland, Singapore, South Africa, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Thailand, Turkey, the United Kingdom and Vietnam.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    Data and documentation for <i>Missing Analyst Coverage</i> by Sebastian Weibels. The files contain only values generated by our models and the identifiers needed to link them, no I/B/E/S, CRSP, Compustat or WRDS data. Contact: <a href="mailto:sebastian.weibels@llui.org">sebastian.weibels@llui.org</a>.
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

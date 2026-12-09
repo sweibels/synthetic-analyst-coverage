@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ &middot; Synthetic Analyst Coverage</title>
+<meta name="description" content="Frequently asked questions about synthetic analyst coverage.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="wordmark" href="index.html">Synthetic Analyst <span>Coverage</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="data.html">Data</a>
+      <a href="documentation.html">Documentation</a>
+      <a href="code.html">Code</a>
+      <a href="faq.html" aria-current="page">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="prose faq">
+    <h1>Frequently asked questions</h1>
+
+    <details id="what">
+      <summary>Is the synthetic consensus a forecast of earnings?</summary>
+      <p>No. The models learn the forecast that analysts issue, not the earnings that the firm later reports. The synthetic consensus is the analysts' subjective forecast, bias included. An econometric forecast of earnings predicts what the firm will earn, whereas the synthetic consensus predicts what analysts would forecast. The paper shows that the two differ by the part of the analysts' forecast error that public information predicts.</p>
+    </details>
+
+    <details id="covered">
+      <summary>Should I use the synthetic consensus for firms that analysts cover?</summary>
+      <p>Where a reported consensus exists, it remains the measure of what analysts and investors expected. For covered firms, the synthetic consensus is the part of the reported consensus that public information explains, and most of its values are in sample. It is useful as a variable of its own, for example to separate the public and the private part of the consensus, but it does not replace the reported consensus.</p>
+    </details>
+
+    <details id="oos">
+      <summary>Which values are out of sample?</summary>
+      <p>Every value of an uncovered firm, because the models never see a consensus for it, and the values of the covered firms with <code>oos == TRUE</code>, which were held out of the training of that month. The other values of covered firms are in sample. Use the <code>oos</code> rows to measure accuracy and to correct regressions (see <a href="documentation.html#inference">Synthetic values in regressions</a>).</p>
+    </details>
+
+    <details id="lookahead">
+      <summary>Is there look-ahead bias?</summary>
+      <p>No. The values of month <code>eom</code> use only information that is public at the end of that month. The models are re-estimated every month on the past ten years, and the inputs are dated at the end of the previous month. The values can be used at the end of month <code>eom</code> to form a portfolio that earns the return of the following month.</p>
+    </details>
+
+    <details id="regression">
+      <summary>Can I put the synthetic consensus in place of a missing consensus in a regression?</summary>
+      <p>Yes, with a correction. A regression that treats synthetic values as data is in general biased. The correction of Duan and Pelger (2025) uses the <code>oos</code> rows, on which both values exist, and optionally weights them by <code>(1 - p_coverage) / p_coverage</code>. The <a href="documentation.html#inference">documentation</a> describes it, and the paper applies it to the post-earnings-announcement drift. A test that uses the synthetic value as a variable of its own needs no correction.</p>
+    </details>
+
+    <details id="precision">
+      <summary>How precise is the synthetic consensus of a single firm-month?</summary>
+      <p>Synthetic dispersion tells you. Where analysts would disagree, public information predicts the consensus less precisely. Among held-out U.S. firms, the root mean squared error of the synthetic consensus rises from 1.74 percent of the price in the lowest tercile of synthetic dispersion to 11.14 percent in the highest.</p>
+    </details>
+
+    <details id="horizons">
+      <summary>How accurate are the longer horizons?</summary>
+      <p>Accuracy falls with the fiscal-year horizon, from an out-of-sample R&sup2; of 0.798 for FY1 to 0.736 for FY2 and 0.419 for FY4 on the U.S. random hold-out, where few analysts forecast FY4 and the forecast depends on long-run growth. The four fiscal quarters are about as accurate as FY1. Table 5 of the paper reports every horizon.</p>
+    </details>
+
+    <details id="negative">
+      <summary>Why is the consensus negative for some firms?</summary>
+      <p>It forecasts a loss. About a quarter of U.S. FY1 values are negative. Dispersion is never negative.</p>
+    </details>
+
+    <details id="rows">
+      <summary>Why does a security-month have fewer than eight rows?</summary>
+      <p>A forecast period has values in a market and month only if analysts forecast that period for at least one security of the market in that month. Quarterly forecasts are rare in markets that do not require quarterly reports. A row is also missing where the consensus cannot be set against the share price (see <a href="documentation.html#missing">Missing values</a>).</p>
+    </details>
+
+    <details id="currency">
+      <summary>Why are the values in U.S. dollars, and how do I get local currency?</summary>
+      <p>One currency makes the files comparable across markets. The models predict the consensus over the share price, and the released values are these ratios times the JKP U.S. dollar price. Divide by the JKP price and multiply by the local price <code>prc_local</code> to obtain local currency (see <a href="documentation.html#units">Units</a>).</p>
+    </details>
+
+    <details id="ibes">
+      <summary>Do I need I/B/E/S to use the data?</summary>
+      <p>No. The files contain only values generated by our models and the identifiers needed to link them, no I/B/E/S, CRSP, Compustat or WRDS data. To compare synthetic with reported values, or to merge with characteristics, you need your own access to these data through WRDS.</p>
+    </details>
+
+    <details id="cite">
+      <summary>How do I cite the data?</summary>
+      <p>Cite the paper and the version of the data that you use. The BibTeX entries are on the <a href="index.html">home page</a>.</p>
+    </details>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    Data and documentation for <i>Missing Analyst Coverage</i> by Sebastian Weibels. The files contain only values generated by our models and the identifiers needed to link them, no I/B/E/S, CRSP, Compustat or WRDS data. Contact: <a href="mailto:sebastian.weibels@llui.org">sebastian.weibels@llui.org</a>.
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

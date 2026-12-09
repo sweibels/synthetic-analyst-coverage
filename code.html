@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code &middot; Synthetic Analyst Coverage</title>
+<meta name="description" content="The complete R code that produces synthetic coverage from the WRDS download: four scripts, requirements and run time.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="wordmark" href="index.html">Synthetic Analyst <span>Coverage</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="data.html">Data</a>
+      <a href="documentation.html">Documentation</a>
+      <a href="code.html" aria-current="page">Code</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="prose">
+    <h1>Code</h1>
+    <p>Every release includes the complete code that produces its files from the WRDS download (<a href="https://huggingface.co/datasets/sweibels/synthetic-analyst-coverage/tree/v1.0/code">code/</a>). Four R scripts run in order from the repository root, and <code>run_synthetic.R</code> runs them all in one process. Every script is self-contained and documented in its header.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Script</th><th>Does</th><th>Writes</th></tr></thead>
+      <tbody>
+        <tr><td><code>01_download.R</code></td><td>Connects to WRDS and downloads the JKP characteristics (United States and every market with at least 50,000 security-months), the unadjusted I/B/E/S consensus at eight horizons, quarterly and annual Compustat (North America and Global), the JKP characteristic list and the Global Macro Database.</td><td><code>data/raw/</code></td></tr>
+        <tr><td><code>02_panel.R</code></td><td>Links the consensus to the securities and drops the observations it cannot set against the price, builds the market state variables and the fiscal-year inputs, prepares the model inputs of every security-month, and draws the test and validation firms of every month, forecast period and market.</td><td><code>data/derived/</code></td></tr>
+        <tr><td><code>03_synthetic.R</code></td><td>Re-estimates the U.S. models every month (eight horizons, consensus and dispersion) without the test and validation firms, fine-tunes them on the covered firms of the other markets, and computes the values of every security-month.</td><td><code>data/derived/synthetic_*</code></td></tr>
+        <tr><td><code>04_release.R</code></td><td>Writes the release files with the out-of-sample flags and the probability of coverage.</td><td><code>synthetic-coverage-data/</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h2>Requirements</h2>
+    <ul>
+      <li>R 4.4 with <code>tidyverse</code>, <code>arrow</code>, <code>slider</code>, <code>lightgbm</code>, <code>readxl</code> and <code>RPostgres</code>.</li>
+      <li>A WRDS account with access to the JKP global factor data (<code>contrib.global_factor</code>), I/B/E/S, Compustat North America and Global, and the WRDS I/B/E/S-CRSP link.</li>
+      <li>The WRDS user in the environment variable <code>WRDS_USER</code> and the password in the PostgreSQL password file (<code>pgpass</code>).</li>
+    </ul>
+    <p><code>01_download.R</code> downloads every input into <code>data/raw/</code>, including <code>Factor Details.xlsx</code> and <code>Cluster Labels.csv</code> from the <a href="https://github.com/bkelly-lab/ReplicationCrisis">JKP repository</a> and release 2026-06 of the <a href="https://www.globalmacrodata.com">Global Macro Database</a>.</p>
+
+    <h2>Running</h2>
+<pre><code># every step in one process
+Rscript code/run_synthetic.R
+
+# or the model step in parallel: worker k of N
+SA_THREADS=1 Rscript code/03_synthetic.R 1 12
+# ... workers 2 to 12 ...
+Rscript code/03_synthetic.R      # runs any unit not yet saved and combines them</code></pre>
+    <p>The model step is the long one. Its work is split into 240 units, one horizon and year each, which can run in parallel processes, each with the number of LightGBM threads in <code>SA_THREADS</code> (default 8). With twelve workers of one thread each, it takes about sixteen hours. A script started again resumes from its saved units.</p>
+
+    <h2>Design</h2>
+    <p>The inputs are prepared once, within each month (country-month abroad). Characteristics are ranked to [&minus;1, 1], a missing rank set to zero. The share count and the income ratios are winsorized at the 1st and 99th percentiles, and every other missing input is set to its cross-sectional median. The targets are the consensus and the dispersion over the price, winsorized at the 1st and 99th percentiles within horizon and month (market, horizon and month abroad), dispersion on firm-months with three analysts or more. The <a href="documentation.html#method">documentation</a> describes the models, and Section 4 of the paper sets out the method.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    Data and documentation for <i>Missing Analyst Coverage</i> by Sebastian Weibels. The files contain only values generated by our models and the identifiers needed to link them, no I/B/E/S, CRSP, Compustat or WRDS data. Contact: <a href="mailto:sebastian.weibels@llui.org">sebastian.weibels@llui.org</a>.
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
