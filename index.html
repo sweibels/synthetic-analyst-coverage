@@ -23,7 +23,7 @@
 
 <main>
   <h1>Analyst forecasts for every listed stock, covered or not</h1>
-  <p class="lede">This website releases monthly synthetic I/B/E/S consensus forecasts and forecast dispersion for every listed stock in the United States and 34 other markets, from 1995 to 2024. Analysts leave a third of U.S. firm-months and two-thirds of international firm-months without a consensus. Synthetic coverage fills these gaps with the forecast that analysts would issue from public information, computed in real time at eight forecast horizons.</p>
+  <p class="lede">This reference dataset of synthetic coverage is based on the method in our paper <a href="paper/MissingAnalystCoverage.pdf">&ldquo;Missing Analyst Coverage&rdquo;</a>. Because analysts select which firms to cover, a consensus forecast is missing for a third of U.S. firm-months and two thirds of firm-months in 34 international markets, concentrated among small, illiquid and volatile firms. We train machine-learning models that learn how analysts turn public information into a consensus forecast and its dispersion, and use transfer learning to provide synthetic coverage for every firm in real time.</p>
   <div class="actions">
     <a class="btn primary" href="data.html">Download the data</a>
     <a class="btn" href="documentation.html">Read the documentation</a>
@@ -38,26 +38,18 @@
     <div class="stat"><b>0.79</b><span>out-of-sample R&sup2; on held-out U.S. firms</span></div>
   </div>
 
-  <div class="prose">
-    <h2>What is in the data</h2>
-    <p>For each security, month and forecast period, the files give four values.</p>
-    <ul>
-      <li><b>Synthetic consensus</b>, the mean I/B/E/S consensus of earnings per share that analysts would issue, in U.S. dollars per share.</li>
-      <li><b>Synthetic dispersion</b>, the standard deviation of the analysts' forecasts, in U.S. dollars per share.</li>
-      <li><b>Probability of coverage</b>, the probability that I/B/E/S has a consensus for the security, month and forecast period.</li>
-      <li><b>Out-of-sample flag</b>, which marks the covered firms held out from estimation, whose values the model has not fitted.</li>
-    </ul>
-    <p>The files follow the long layout of the I/B/E/S summary file, one row per security, month and forecast period, and link to CRSP, Compustat and the global factor data of Jensen, Kelly and Pedersen (2023) through the JKP security identifier. There is one file per market and one with every market. The release includes the complete code that produces it from the WRDS download.</p>
-
-    <h2>What synthetic coverage measures</h2>
-    <p>The models learn the forecast that analysts issue, not the earnings that the firm later reports. The synthetic consensus is therefore the analysts' subjective forecast, bias included. For a firm with analysts, it is the part of the reported consensus that public information explains. For a firm without analysts, it is the consensus that the firm would receive from the same public information.</p>
-    <p>Gradient-boosted models (LightGBM) learn the consensus from the firm characteristics of Jensen, Kelly and Pedersen (2023), the state of the market and the earnings that the firm has already reported in the fiscal year. The models are trained on U.S. firms that analysts follow and are re-estimated every month on the past ten years. In the other markets, the U.S. model of the month is fine-tuned on the covered firms of these markets, so that it also learns what local analysts do differently.</p>
-  </div>
-
   <figure class="figure">
-    <img src="assets/fig_uncovered.png" alt="Four bar charts. Panels A and B: nano and micro caps make up most firm-months without an FY1 consensus, in the United States and abroad, but small, large and mega caps hold most of their market capitalization. Panels C and D: the share of firm-months without a consensus rises with the horizon, to 84 percent at FY4 in the United States and above 90 percent at FY4 and every quarterly horizon abroad." width="1040" height="736">
-    <figcaption>Firm-months without a consensus. Panels A and B divide the firm-months without an FY1 consensus across the JKP size groups, Panels C and D show the share of firm-months without a consensus at each horizon (grey) and the share of market capitalization that they hold (black). U.S. sample 1985&ndash;2024, international sample 1987&ndash;2024. Figure 2 of the paper.</figcaption>
+    <img src="assets/fig_home.png" alt="Two area charts, 1995 to 2024. In the United States, an analyst consensus exists for 60 to 82 percent of stock-months; synthetic coverage provides the consensus for the rest. In the 34 international markets, an analyst consensus exists for about half of the stock-months in the late 1990s and for about a fifth in 2024." width="1040" height="420">
+    <figcaption>Stock-months with an analyst consensus for the current fiscal year (dark) and stock-months for which only synthetic coverage provides a consensus (light), 1995&ndash;2024. The international markets are pooled.</figcaption>
   </figure>
+
+  <div class="prose">
+    <h2>How it works</h2>
+    <p>The set of public information includes firm characteristics, the state of the market and the earnings already reported in the fiscal year. The models target the consensus, optimism included, rather than the earnings that the firm later reports. On covered firms held out from estimation and drawn to resemble uncovered firms, the synthetic consensus predicts the reported consensus with an out-of-sample R&sup2; of 0.79. It anticipates the initial consensus when coverage begins and recovers the consensus in the international markets. The synthetic dispersion likewise tracks analyst disagreement. For covered firms, the synthetic consensus separates the reported consensus into the part that public information predicts and the part that analysts add, which is mostly information that earnings later confirm. The synthetic consensus inherits analysts' systematic biases, which capture part of the expectations priced by investors even where no analyst exists.</p>
+
+    <h2>The dataset</h2>
+    <p>The dataset contains the real-time synthetic consensus and dispersion for every stock-month in the United States and 34 international markets from 1995 to 2024, in U.S. dollars per share. It covers eight horizons, the next four fiscal years and the next four fiscal quarters. U.S. values come from models re-estimated every month on the covered firms of the past ten years. International values come from the U.S. model of the month, fine-tuned on the covered firms of the international markets over the same ten years. Each stock-month also has its probability of coverage, from a model fitted once on the years up to 2004. A flag marks the covered firms held out from estimation, whose values are out of sample, for the inference correction described in the paper.</p>
+  </div>
 
   <div class="prose">
     <h2>How accurate it is</h2>
